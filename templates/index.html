@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monument Recognition AI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(14px);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #d1d5db;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .upload-section {
+            background: rgba(255,255,255,0.05);
+            margin: 30px;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 2px dashed rgba(255,255,255,0.2);
+            transition: 0.3s ease;
+        }
+
+        .upload-section:hover {
+            border-color: #60a5fa;
+            transform: translateY(-2px);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .upload-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .upload-subtitle {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        input[type="file"] {
+            display: block;
+            margin: auto;
+            padding: 12px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+        }
+
+        .predict-btn {
+            margin-top: 25px;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .predict-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.5);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px 30px 40px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.06);
+            border-radius: 18px;
+            padding: 25px;
+            transition: 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.09);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: #93c5fd;
+        }
+
+        .feature-card p {
+            color: #d1d5db;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        @media(max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .upload-section {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="hero">
+            <h1>Monument Recognition AI</h1>
+            <p>
+                Upload an image of a historical monument and let the AI identify it instantly using deep learning and computer vision.
+            </p>
+        </div>
+
+        <div class="upload-section">
+            <div class="upload-icon">🏛️</div>
+
+            <div class="upload-title">
+                Upload Monument Image
+            </div>
+
+            <div class="upload-subtitle">
+                Supported formats: JPG, PNG, JPEG
+            </div>
+
+            <form action="/predict" method="post" enctype="multipart/form-data">
+                <input type="file" name="image" required>
+
+                <button type="submit" class="predict-btn">
+                    Predict Monument
+                </button>
+            </form>
+        </div>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <h3>AI Recognition</h3>
+                <p>
+                    Detect famous monuments using a trained TensorFlow deep learning model.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Image Classification</h3>
+                <p>
+                    Upload any monument image and receive instant prediction results.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Deep Learning</h3>
+                <p>
+                    Powered by MobileNetV2 architecture for fast and efficient predictions.
+                </p>
+            </div>
+
+        </div>
+
+        <footer>
+            Monument Recognition System • AI Powered Project
+        </footer>
+
+    </div>
+
+</body>
+</html>
+

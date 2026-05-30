@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#1e293b);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+            color:white;
+        }
+
+        .container{
+            width:100%;
+            max-width:1000px;
+            background:rgba(255,255,255,0.08);
+            border:1px solid rgba(255,255,255,0.15);
+            backdrop-filter:blur(15px);
+            border-radius:24px;
+            overflow:hidden;
+            box-shadow:0 10px 40px rgba(0,0,0,0.4);
+        }
+
+        .header{
+            padding:35px;
+            text-align:center;
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+        .header h1{
+            font-size:2.8rem;
+            margin-bottom:10px;
+        }
+
+        .header p{
+            color:#cbd5e1;
+        }
+
+        .content{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+            padding:40px;
+        }
+
+        .image-section{
+            text-align:center;
+        }
+
+        .image-section img{
+            width:100%;
+            max-width:400px;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.4);
+            transition:0.3s ease;
+        }
+
+        .image-section img:hover{
+            transform:scale(1.02);
+        }
+
+        .result-section{
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .prediction-card{
+            background:rgba(255,255,255,0.07);
+            border-radius:20px;
+            padding:30px;
+            margin-bottom:20px;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .prediction-title{
+            color:#93c5fd;
+            font-size:1.1rem;
+            margin-bottom:15px;
+        }
+
+        .prediction-name{
+            font-size:2.2rem;
+            font-weight:700;
+            margin-bottom:15px;
+        }
+
+        .confidence{
+            display:inline-block;
+            background:linear-gradient(135deg,#22c55e,#16a34a);
+            padding:10px 18px;
+            border-radius:12px;
+            font-weight:600;
+            margin-top:10px;
+        }
+
+        .description-card{
+            background:rgba(255,255,255,0.05);
+            border-radius:20px;
+            padding:25px;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .description-card h3{
+            margin-bottom:15px;
+            color:#93c5fd;
+        }
+
+        .description-card p{
+            color:#d1d5db;
+            line-height:1.8;
+        }
+
+        .button-section{
+            text-align:center;
+            padding:0 40px 40px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            padding:14px 30px;
+            border-radius:14px;
+            text-decoration:none;
+            background:linear-gradient(135deg,#3b82f6,#2563eb);
+            color:white;
+            font-weight:600;
+            transition:0.3s ease;
+            box-shadow:0 8px 20px rgba(37,99,235,0.4);
+        }
+
+        .back-btn:hover{
+            transform:translateY(-3px);
+            box-shadow:0 12px 25px rgba(37,99,235,0.5);
+        }
+
+        @media(max-width:768px){
+
+            .content{
+                grid-template-columns:1fr;
+            }
+
+            .header h1{
+                font-size:2rem;
+            }
+
+            .prediction-name{
+                font-size:1.8rem;
+            }
+
+            .content{
+                padding:25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>Prediction Result</h1>
+            <p>AI-based Monument Recognition Output</p>
+        </div>
+
+        <div class="content">
+
+            <div class="image-section">
+                <img src="{{ image_path }}" alt="Uploaded Monument">
+            </div>
+
+            <div class="result-section">
+
+                <div class="prediction-card">
+
+                    <div class="prediction-title">
+                        Predicted Monument
+                    </div>
+
+                    <div class="prediction-name">
+                        {{ prediction }}
+                    </div>
+
+                    <div class="confidence">
+                        AI Prediction Successful
+                    </div>
+
+                </div>
+
+                <div class="description-card">
+
+                    <h3>About Monument</h3>
+
+                    <p>
+                        This monument was identified using a deep learning image classification model trained with TensorFlow and MobileNetV2 architecture. The AI analyzes visual patterns, structure, and landmark features from the uploaded image to determine the monument category.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="button-section">
+
+            <a href="/" class="back-btn">
+                Upload Another Image
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
